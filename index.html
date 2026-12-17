@@ -67,11 +67,8 @@
     var maxH=stage.clientHeight*0.96;
     var w=Math.min(maxW,maxH*PW/PH); return {w:Math.floor(w),h:Math.floor(w*PH/PW)};
   }
-  function dbg(ev){try{parent.postMessage({fbdbg:ev,sw:stage.clientWidth,sh:stage.clientHeight,iw:window.innerWidth,ih:window.innerHeight,vis:document.visibilityState,t:Math.round(performance.now())},'*')}catch(e){}}
-  dbg('start');
   function ready(){return stage.clientWidth>120&&stage.clientHeight>120;}
   function init(){
-  dbg('init');
   var s=size();
   var book=new St.PageFlip(document.getElementById('book'),{
     width:s.w,height:s.h,size:'fixed',showCover:true,maxShadowOpacity:0.45,
@@ -92,7 +89,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')book.flipPrev();if(e.key==='ArrowRight')book.flipNext();});
   var w0=stage.clientWidth,h0=stage.clientHeight,t;
   function changed(){return Math.abs(stage.clientWidth-w0)>20||Math.abs(stage.clientHeight-h0)>20;}
-  function onSize(){clearTimeout(t);t=setTimeout(function(){dbg('resize');if(changed()){dbg('reload');location.reload()}},400);}
+  function onSize(){clearTimeout(t);t=setTimeout(function(){if(changed())location.reload()},400);}
   window.addEventListener('resize',onSize);
   if(window.ResizeObserver){new ResizeObserver(onSize).observe(stage);}
   }
